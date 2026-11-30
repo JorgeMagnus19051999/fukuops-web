@@ -522,7 +522,7 @@ footer{padding-bottom:96px!important}
       <div class="step">
         <div class="num">PASO 2</div>
         <h3>Implementación</h3>
-        <p>Usted carga el registro de compras del SII y las planillas que exporta su ERP (Excel o CSV). En cada carga, FukuOps valida las facturas nuevas y le muestra solo las que requieren revisión.</p>
+        <p>Usted carga el registro de compras del SII y las planillas que exporta su ERP (Excel o CSV), tal como salen del sistema. En cada carga, FukuOps valida las facturas nuevas y le muestra solo las que requieren revisión.</p>
       </div>
       <div class="step">
         <div class="num">PASO 3</div>
@@ -538,11 +538,13 @@ footer{padding-bottom:96px!important}
     <div class="eyebrow">Lo que revisa FukuOps</div>
     <h2>Cada factura, validada contra sus documentos de respaldo</h2>
     <div class="cols">
-      <div class="check"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#C5A059"/><path d="M6 11.5l3.2 3L16 8" fill="none" stroke="#16222D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Plazo de 8 días para reclamar</b><span>Días restantes por factura y vencimientos del día.</span></div></div>
-      <div class="check"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#C5A059"/><path d="M6 11.5l3.2 3L16 8" fill="none" stroke="#16222D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Orden de compra, guía y recepción</b><span>Verificación de que lo facturado corresponde a lo solicitado y recibido.</span></div></div>
+      <div class="check"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#C5A059"/><path d="M6 11.5l3.2 3L16 8" fill="none" stroke="#16222D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Plazo de 8 días para reclamar</b><span>Días restantes por factura, vencimientos del día y aviso anticipado cuando el plazo cae en fin de semana o feriado.</span></div></div>
+      <div class="check"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#C5A059"/><path d="M6 11.5l3.2 3L16 8" fill="none" stroke="#16222D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Orden de compra, guía y recepción</b><span>Verificación de que lo facturado corresponde a lo solicitado y recibido, ítem por ítem, aunque el proveedor facture en cajas y la orden esté en unidades.</span></div></div>
       <div class="check"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#C5A059"/><path d="M6 11.5l3.2 3L16 8" fill="none" stroke="#16222D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Cobros dobles</b><span>Mismo proveedor y monto con otro folio, y facturas cargadas dos veces, que se cuentan una sola vez.</span></div></div>
-      <div class="check"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#C5A059"/><path d="M6 11.5l3.2 3L16 8" fill="none" stroke="#16222D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Contabilización e IVA</b><span>Facturas del SII no registradas en su contabilidad e IVA crédito no declarado en el F29.</span></div></div>
-      <div class="check"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#C5A059"/><path d="M6 11.5l3.2 3L16 8" fill="none" stroke="#16222D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Pago a 30 días</b><span>Facturas por vencer en la semana, pagos atrasados y facturas cedidas a factoring, que se pagan al factoring y no al proveedor.</span></div></div>
+      <div class="check"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#C5A059"/><path d="M6 11.5l3.2 3L16 8" fill="none" stroke="#16222D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Contabilización e IVA</b><span>Facturas del SII no registradas en su contabilidad, notas de crédito y débito, e IVA crédito no declarado en el F29.</span></div></div>
+      <div class="check"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#C5A059"/><path d="M6 11.5l3.2 3L16 8" fill="none" stroke="#16222D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Pago a 30 días y cartola</b><span>Facturas por vencer en la semana, pagos atrasados y facturas cedidas a factoring. Los pagos se cruzan con la cartola del banco, también cuando una transferencia paga varias facturas.</span></div></div>
+      <div class="check"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#C5A059"/><path d="M6 11.5l3.2 3L16 8" fill="none" stroke="#16222D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Facturas de combustible</b><span>Impuesto específico separado del IVA, también cuando es negativo, y estimación del crédito por el diésel de maquinaria y faenas, para revisar con su contador.</span></div></div>
+      <div class="check"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#C5A059"/><path d="M6 11.5l3.2 3L16 8" fill="none" stroke="#16222D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Planillas tal como salen de su sistema</b><span>No necesita reformatearlas: FukuOps reconoce los títulos del informe y recuerda las columnas de su empresa.</span></div></div>
       <div class="check"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#C5A059"/><path d="M6 11.5l3.2 3L16 8" fill="none" stroke="#16222D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Informe en Excel</b><span>Resultados exportables en un solo archivo para su contador o gerencia.</span></div></div>
     </div>
   </div>
@@ -751,7 +753,7 @@ footer{padding-bottom:96px!important}
       <div class="rstep now">
         <div class="rlabel">Disponible hoy</div>
         <h3>Control de facturas</h3>
-        <ul><li>Plazo de 8 días para reclamar</li><li>Cruce con OC, guías y recepciones</li><li>Cobros dobles</li><li>Contabilización e IVA del período</li><li>Pagos a 30 días y facturas cedidas</li></ul>
+        <ul><li>Plazo de 8 días para reclamar</li><li>Cruce con OC, guías y recepciones</li><li>Cobros dobles</li><li>Contabilización e IVA del período</li><li>Pagos a 30 días y facturas cedidas</li><li>Cruce con la cartola del banco</li><li>Facturas de combustible</li></ul>
       </div>
       <div class="rstep">
         <div class="rlabel">Próximos meses</div>
