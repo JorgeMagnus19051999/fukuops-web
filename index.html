@@ -438,6 +438,19 @@ footer{padding-bottom:96px!important}
 .idbox p:last-child{margin-bottom:0}
 @media (max-width:900px){.aves{grid-template-columns:repeat(4,1fr)}.idfoot{grid-template-columns:1fr}}
 @media (max-width:640px){.idgrid{grid-template-columns:1fr;gap:18px}.idgrid img{width:140px;height:140px}.idgrid img.idlogo{padding:24px}.aves{grid-template-columns:1fr 1fr;gap:22px 14px}.aves img{width:84px;height:84px}}
+.navdd{position:relative}
+.navdd summary{list-style:none;cursor:pointer;color:var(--on-dark-muted);font-size:15px;display:flex;align-items:center;gap:6px;user-select:none}
+.navdd summary::-webkit-details-marker{display:none}
+.navdd summary:hover,.navdd[open] summary{color:var(--on-dark)}
+.navdd summary svg{transition:transform .2s}
+.navdd[open] summary svg{transform:rotate(180deg)}
+.navdd summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:4px}
+.ddm{position:absolute;right:-12px;top:calc(100% + 22px);display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;background:var(--navy);border:1px solid #2C3844;border-top:2px solid var(--gold);border-radius:0 0 12px 12px;padding:18px 22px 20px;min-width:440px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.ddg{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ddg span{font:600 11.5px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.navlinks .ddg a{padding:7px 0;color:var(--on-dark-muted);font-size:14.5px;white-space:nowrap}
+.navlinks .ddg a:hover{color:var(--on-dark)}
+@media (max-width:900px){.navdd{display:none!important}}
 </style>
 </head>
 <body>
@@ -454,6 +467,13 @@ footer{padding-bottom:96px!important}
       <a href="#precios">Precios</a>
       <a href="#asesoria">Servicios</a>
       <a href="#faq">Preguntas</a>
+      <details class="navdd">
+        <summary>Más <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="ddm">
+          <div class="ddg"><span>El producto</span><a href="#problema">El problema</a><a href="#demo">Demo</a><a href="#que-revisa">Qué revisa FukuOps</a><a href="#seguridad">Seguridad</a><a href="#erp">ERP y sistemas</a></div>
+          <div class="ddg"><span>Nosotros</span><a href="#fundador">Quién está detrás</a><a href="#proposito">Misión, visión y valores</a><a href="#identidad">Nuestra identidad</a><a href="#proyeccion">Lo que viene</a><a href="#postular">Contacto</a></div>
+        </div>
+      </details>
       <div class="mlinks"><a href="#problema">El problema</a><a href="#demo">Demo</a><a href="#como">Cómo funciona</a><a href="#que-revisa">Qué revisa FukuOps</a><a href="#seguridad">Seguridad</a><a href="#piloto">Programa piloto</a><a href="#precios">Precios</a><a href="#fundador">Quién está detrás</a><a href="#proposito">Misión, visión y valores</a><a href="#identidad">Nuestra identidad</a><a href="#asesoria">Asesoría</a><a href="#erp">ERP y sistemas</a><a href="#proyeccion">Lo que viene</a><a href="#faq">Preguntas frecuentes</a><a href="#postular">Contacto</a></div>
       <a class="btn sm" href="#postular">Postular al piloto</a>
     </div>
@@ -1079,6 +1099,7 @@ footer{padding-bottom:96px!important}
 (function(){var t=document.querySelector('.mtog'),n=document.querySelector('nav');if(!t)return;
 t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);});
 n.querySelectorAll('.navlinks a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');t.setAttribute('aria-expanded','false');});});})();
+(function(){var d=document.querySelector('nav .navdd');if(!d)return;d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){d.removeAttribute('open');});});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.removeAttribute('open');});document.addEventListener('keydown',function(e){if(e.key==='Escape')d.removeAttribute('open');});})();
 </script>
 <script>
 (function(){var mb=document.querySelector('.mbar'),fm=document.getElementById('postular');if(mb&&fm&&'IntersectionObserver' in window){new IntersectionObserver(function(e){mb.hidden=e[0].isIntersecting;}).observe(fm);}})();
