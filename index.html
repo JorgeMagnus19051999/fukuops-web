@@ -21,7 +21,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Revise cada factura antes de que venzan los 8 días para reclamarla, sin cambiar de sistema ni entregar su clave del SII. Control de facturas de compra y asesoría para pymes en Copiapó y todo Chile.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
 :root{
   --navy:#16222D; --navy2:#202A34; --gold:#C5A059; --gold-d:#9A7A3C; --cream:#FBF7EF; --sand:#F1E6CF;
@@ -503,6 +503,31 @@ a.dl{color:var(--gold-d);font-weight:600}
 .mcard p{color:var(--muted);margin:0;flex:1}
 .mcard a{color:var(--gold-d);font-weight:600;text-decoration:none;margin-top:6px}
 @media (max-width:640px){.modelo{grid-template-columns:1fr}}
+
+:root{--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.plan .price,.pv,.roi-n,.stat .n,.reg s,.evg .n,.rep td:nth-child(4),.rep td:nth-child(5),.calcb td:nth-child(3),.calcb td:nth-child(4),.inv .m,.hcount{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.plan .price small,.pv small{font-family:Inter,sans-serif;letter-spacing:0}
+.inv .m{font-size:.95em}
+.plan .price{font-size:26px}
+.plan .price small{white-space:nowrap}
+@media (max-width:640px){.plan .price{font-size:21px}}
+.hf{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.hf button{font:600 12.5px Inter,sans-serif;color:var(--on-dark-muted);background:transparent;border:1px solid #3A4652;border-radius:999px;padding:6px 11px;cursor:pointer}
+.hf button:hover{color:var(--on-dark);border-color:#5A6672}
+.hf button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.hf button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.clock .inv[hidden]{display:none!important}
+.clock.filtered .inv.mhide:not([hidden]){display:grid!important}
+.hcount{font-size:12px;color:var(--on-dark-muted);margin:10px 0 0}
+.evid{background:var(--navy2);border-top:1px solid #2C3844;border-bottom:1px solid #2C3844;color:var(--on-dark);padding-block:30px}
+.evg{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 28px}
+.evg>div{border-left:2px solid var(--gold);padding-left:14px;min-width:0}
+.evg .n{display:block;font-size:30px;font-weight:700;color:var(--gold);line-height:1.1}
+.evg .l{display:block;color:var(--on-dark-muted);font-size:14px;margin-top:6px}
+.evf{margin:18px 0 0;font-size:13.5px;color:var(--on-dark-muted)}
+.evf a{color:var(--gold);font-weight:600;text-decoration:none}
+@media (max-width:900px){.evg{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.evg .n{font-size:24px}.evid{padding-block:24px}}
 </style>
 </head>
 <body>
@@ -548,29 +573,45 @@ a.dl{color:var(--gold-d);font-weight:600}
     </div>
     <div class="clock" aria-label="Ejemplo de facturas con su plazo">
       <h3>Facturas de esta semana · ejemplo</h3>
-      <div class="inv">
-        <div><b>Factura 4812 · Proveedor A</b><br><small>Sin orden de compra · $1.284.000</small></div>
+      <div class="hf" role="group" aria-label="Filtrar facturas de ejemplo">
+        <button type="button" data-f="all" aria-pressed="true">Todas</button><button type="button" data-f="vence" aria-pressed="false">Por vencer</button><button type="button" data-f="doble" aria-pressed="false">Cobro doble</button><button type="button" data-f="ok" aria-pressed="false">Cuadradas</button>
+      </div>
+      <div class="inv" data-k="vence">
+        <div><b>Factura 4812 · Proveedor A</b><br><small>Sin orden de compra · <span class="m">$1.284.000</span></small></div>
         <span class="tag t-red">Quedan 2 días</span>
         <div class="bar"><i style="width:78%"></i></div>
       </div>
-      <div class="inv mhide">
-        <div><b>Factura 4790 · Proveedor B</b><br><small>Monto distinto a la guía · $642.500</small></div>
+      <div class="inv mhide" data-k="vence">
+        <div><b>Factura 4790 · Proveedor B</b><br><small>Monto distinto a la guía · <span class="m">$642.500</span></small></div>
         <span class="tag t-gold">Quedan 5 días</span>
         <div class="bar"><i style="width:40%"></i></div>
       </div>
-      <div class="inv">
+      <div class="inv" data-k="vence doble">
         <div><b>Factura 4775 · Proveedor A</b><br><small>Posible cobro doble de la 4812</small></div>
         <span class="tag t-red">Revisar hoy</span>
         <div class="bar"><i style="width:88%"></i></div>
       </div>
-      <div class="inv">
+      <div class="inv" data-k="ok">
         <div><b>Factura 4761 · Proveedor C</b><br><small>Cuadra con OC, guía y contabilidad</small></div>
         <span class="tag t-ok">Lista para pago</span>
         <div class="bar"><i style="width:100%;background:#4C9C7E"></i></div>
       </div>
+      <p class="hcount" aria-live="polite">4 facturas de ejemplo</p>
     </div>
   </div>
 </header>
+
+<section class="evid" aria-label="Respaldo técnico">
+  <div class="wrap">
+    <div class="evg">
+      <div><span class="n">313</span><span class="l">pruebas automáticas verifican cada regla del motor</span></div>
+      <div><span class="n">0</span><span class="l">claves del SII o certificados digitales requeridos</span></div>
+      <div><span class="n">1,5 s</span><span class="l">para revisar 8.663 facturas en la prueba de rendimiento</span></div>
+      <div><span class="n">100&nbsp;%</span><span class="l">reglas fijas y explicables: sin inteligencia artificial en los montos</span></div>
+    </div>
+    <p class="evf">Motor FukuOps versión 0.21, probado con datos de ejemplo. <a href="#resultado">Vea un resultado del motor →</a></p>
+  </div>
+</section>
 
 <section class="band" id="problema">
   <div class="wrap">
@@ -627,26 +668,27 @@ a.dl{color:var(--gold-d);font-weight:600}
 </section>
 <section class="band dark" id="como">
   <div class="wrap">
-    <div class="eyebrow">La oferta</div>
-    <h2>Tres etapas, adaptadas a su empresa</h2>
-    <p class="lead">No es necesario cambiar su forma de trabajar. Comenzamos con un análisis de sus facturas reales y la plataforma se adapta progresivamente a su empresa.</p>
+    <div class="eyebrow">Cómo funciona</div>
+    <h2>Tres pasos, y el motor hace el cruce por usted</h2>
+    <p class="lead">No necesita cambiar de sistema ni entregar su clave del SII. FukuOps trabaja con los archivos que usted ya descarga.</p>
     <div class="steps">
       <div class="step">
         <div class="num">PASO 1</div>
-        <h3>Auditoría</h3>
-        <p>Revisamos las facturas recibidas de los últimos meses y entregamos un informe con las observaciones: cobros duplicados, diferencias de montos, facturas sin respaldo y plazos vencidos.</p>
+        <h3>Cargue sus archivos</h3>
+        <p>El registro de compras que descarga del SII y las planillas de órdenes de compra, guías y recepciones que exporta su sistema, en Excel o CSV, tal como salen.</p>
       </div>
       <div class="step">
         <div class="num">PASO 2</div>
-        <h3>Implementación</h3>
-        <p>Usted carga el registro de compras del SII y las planillas que exporta su ERP (Excel o CSV), tal como salen del sistema. En cada carga, el motor de reglas de FukuOps revisa todas las facturas en segundos y le muestra solo las que requieren su atención.</p>
+        <h3>El motor cruza todo</h3>
+        <p>FukuOps compara montos, folios, ítems y plazos de cada factura contra sus respaldos. Usa reglas fijas y explicables, no inteligencia artificial: cada alerta dice qué documento no calza y por qué.</p>
       </div>
       <div class="step">
         <div class="num">PASO 3</div>
-        <h3>Mejora continua</h3>
-        <p>La plataforma incorpora las particularidades de su empresa: proveedores, reglas de control y reportes. Agregamos nuevas funciones según sus necesidades.</p>
+        <h3>Decida y exporte</h3>
+        <p>Recibe las alertas ordenadas por urgencia: qué reclamar antes del día 8, qué revisar y qué está listo para pago. El informe sale en un Excel para su contador.</p>
       </div>
     </div>
+    <p class="note" style="margin-top:22px">Durante el piloto, la primera carga y la revisión de resultados las hacemos junto a usted.</p>
   </div>
 </section>
 
@@ -1223,6 +1265,13 @@ a.dl{color:var(--gold-d);font-weight:600}
 (function(){var t=document.querySelector('.mtog'),n=document.querySelector('nav');if(!t)return;
 t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);});
 n.querySelectorAll('.navlinks a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');t.setAttribute('aria-expanded','false');});});})();
+(function(){var c=document.querySelector('.clock');if(!c)return;var bs=c.querySelectorAll('.hf button'),it=c.querySelectorAll('.inv[data-k]'),n=c.querySelector('.hcount');
+bs.forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.f,k=0;bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+c.classList.toggle('filtered',f!=='all');
+it.forEach(function(e){var on=f==='all'||e.dataset.k.split(' ').indexOf(f)>-1;e.hidden=!on;});
+cnt();});});
+function cnt(){var k=0,t=0;it.forEach(function(e){var vis=getComputedStyle(e).display!=='none';if(vis)k++;});t=c.classList.contains('filtered')?it.length:k;if(!c.classList.contains('filtered'))t=k;if(n)n.textContent=c.classList.contains('filtered')?('Mostrando '+k+' de '+it.length+' facturas'):(k+' facturas de ejemplo');}
+cnt();window.addEventListener('resize',function(){if(!c.classList.contains('filtered'))cnt();});})();
 (function(){var d=document.querySelector('nav .navdd');if(!d)return;d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){d.removeAttribute('open');});});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.removeAttribute('open');});document.addEventListener('keydown',function(e){if(e.key==='Escape')d.removeAttribute('open');});})();
 </script>
 <script>
