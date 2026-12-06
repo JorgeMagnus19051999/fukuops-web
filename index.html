@@ -473,6 +473,28 @@ footer{padding-bottom:96px!important}
 .webbox span{color:var(--muted)}
 .btn.ghost2{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
 @media (max-width:640px){.calc>summary{padding:14px 16px}.calcb{padding:4px 16px 16px}}
+.estado{margin-top:26px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:16px 20px;background:var(--cream)}
+.estado b{display:block;font-family:"Space Grotesk",sans-serif;margin-bottom:4px}
+.estado span{color:var(--muted);font-size:15px}
+.caso{list-style:none;padding:0;margin:28px 0 8px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.caso li{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:18px 20px;min-width:0}
+.caso .pn{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold);font-weight:700;font-size:14px;margin-bottom:10px}
+.caso b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px;margin-bottom:4px}
+.caso span:last-child{color:var(--muted);font-size:15px}
+.rep{border:1px solid var(--line);border-radius:12px;background:#fff}
+.rep table{border-collapse:collapse;width:100%;min-width:860px;font-size:14px}
+.rep th{text-align:left;font:600 11.5px/1.3 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-d);padding:12px;border-bottom:2px solid var(--line);background:#FCF9F2}
+.rep td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.rep tr:last-child td{border-bottom:0}
+.rep td:nth-child(4),.rep td:nth-child(5){white-space:nowrap;font-variant-numeric:tabular-nums}
+a.dl{color:var(--gold-d);font-weight:600}
+.fmore{margin:6px 0 14px;border-top:1px solid var(--line);padding-top:12px}
+.fmore>summary{cursor:pointer;font-weight:600;color:var(--gold-d);list-style:none}
+.fmore>summary::-webkit-details-marker{display:none}
+.fmore>summary::before{content:"+ "}
+.fmore[open]>summary::before{content:"– "}
+.fmore>summary small{font-weight:400;color:var(--muted)}
+@media (max-width:900px){.caso{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -492,11 +514,11 @@ footer{padding-bottom:96px!important}
       <details class="navdd">
         <summary>Más <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="ddm">
-          <div class="ddg"><span>El producto</span><a href="#problema">El problema</a><a href="#demo">Demo</a><a href="#que-revisa">Qué revisa FukuOps</a><a href="#seguridad">Seguridad</a><a href="#erp">ERP y sistemas</a><a href="#precios">Páginas web</a></div>
+          <div class="ddg"><span>El producto</span><a href="#problema">El problema</a><a href="#demo">Demo</a><a href="#resultado">Ejemplo de resultado</a><a href="#que-revisa">Qué revisa FukuOps</a><a href="#seguridad">Seguridad</a><a href="#erp">ERP y sistemas</a><a href="#asesoria">Páginas web</a></div>
           <div class="ddg"><span>Nosotros</span><a href="#fundador">Quién está detrás</a><a href="#proposito">Misión, visión y valores</a><a href="#identidad">Nuestra identidad</a><a href="#proyeccion">Lo que viene</a><a href="#postular">Contacto</a></div>
         </div>
       </details>
-      <div class="mlinks"><a href="#problema">El problema</a><a href="#demo">Demo</a><a href="#como">Cómo funciona</a><a href="#que-revisa">Qué revisa FukuOps</a><a href="#seguridad">Seguridad</a><a href="#piloto">Programa piloto</a><a href="#precios">Precios</a><a href="#fundador">Quién está detrás</a><a href="#proposito">Misión, visión y valores</a><a href="#identidad">Nuestra identidad</a><a href="#asesoria">Asesoría</a><a href="#erp">ERP y sistemas</a><a href="#proyeccion">Lo que viene</a><a href="#faq">Preguntas frecuentes</a><a href="#postular">Contacto</a></div>
+      <div class="mlinks"><a href="#problema">El problema</a><a href="#demo">Demo</a><a href="#resultado">Ejemplo de resultado</a><a href="#como">Cómo funciona</a><a href="#que-revisa">Qué revisa FukuOps</a><a href="#seguridad">Seguridad</a><a href="#piloto">Programa piloto</a><a href="#precios">Precios</a><a href="#fundador">Quién está detrás</a><a href="#proposito">Misión, visión y valores</a><a href="#identidad">Nuestra identidad</a><a href="#asesoria">Servicios complementarios</a><a href="#erp">ERP y sistemas</a><a href="#proyeccion">Lo que viene</a><a href="#faq">Preguntas frecuentes</a><a href="#postular">Contacto</a></div>
       <a class="btn sm" href="#postular">Postular al piloto</a>
     </div>
   </div>
@@ -513,7 +535,6 @@ footer{padding-bottom:96px!important}
         <a class="btn" href="#postular">Diagnóstico gratuito de 20 facturas</a>
         <a class="btn ghost" href="#demo">▶ Ver demo (2 min)</a>
       </div>
-      <p class="note">¿Busca asesoría contable o apoyo con su ERP? <a href="#asesoria" style="color:var(--gold);font-weight:600">Conozca nuestros servicios →</a></p>
       <p class="note">Ideal para empresas que reciben más de 30 facturas al mes y trabajan con órdenes de compra o guías de despacho · Copiapó y todo Chile</p>
     </div>
     <div class="clock" aria-label="Ejemplo de facturas con su plazo">
@@ -550,10 +571,11 @@ footer{padding-bottom:96px!important}
     <div class="stats">
       <div class="stat"><div class="n">63,6%</div><p>de las facturas que requerían respuesta fueron aceptadas tácitamente, sin revisión del receptor (SII, enero a septiembre de 2026).</p></div>
       <div class="stat"><div class="n">1,5%</div><p>fueron reclamadas. Muy pocas empresas reclaman dentro del plazo, aunque existan errores.</p></div>
-      <div class="stat"><div class="n">58%</div><p>de las facturas en Chile se pagaron con atraso en 2025, pese a la ley de pago a 30 días.</p></div>
+      <div class="stat"><div class="n">58%</div><p>de las facturas entre empresas se pagó fuera de plazo en 2025, según un análisis de más de 1,35 millones de facturas.</p></div>
     </div>
     <div class="roi"><div class="roi-n">$500.000</div><p><b>Un solo cobro duplicado de $500.000 equivale a más de 4 años del plan Básico de FukuOps.</b> La auditoría del piloto le muestra, sin costo, cuánto dinero está en riesgo en las facturas de los últimos 3 meses.</p><a class="btn" href="#postular">Solicitar auditoría sin costo</a></div>
-    <p class="src">Fuentes: <a href="https://www.sii.cl/ayudas/ayudas_por_servicios/2004-estadisticas_cesion-2007.html" target="_blank" rel="noopener">estadísticas de acuse de recibo del SII</a>; estudios públicos de morosidad 2025.</p>
+    <p class="fine" style="margin-top:18px;max-width:75ch">FukuOps le avisa los plazos y le muestra las diferencias con sus respaldos. La decisión de aceptar o reclamar cada factura, y sus efectos legales, la toma su empresa junto a su contador o abogado.</p>
+    <p class="src">Fuentes: <a href="https://www.sii.cl/ayudas/ayudas_por_servicios/2004-estadisticas_cesion-2007.html" target="_blank" rel="noopener">estadísticas de acuse de recibo del SII</a>; informe «Cómo está la cosa» 2025 de Sheriff, Duemint y CobranzaOnline.com, citado por <a href="https://www.emol.com/noticias/Economia/2026/05/08/1199458/empresas-radiografia-2025.html" target="_blank" rel="noopener">Emol</a>.</p>
   </div>
 </section>
 
@@ -569,6 +591,31 @@ footer{padding-bottom:96px!important}
   </div>
 </section>
 
+
+<section class="band" id="resultado">
+  <div class="wrap">
+    <div class="eyebrow">Así se ve un resultado</div>
+    <h2>Un caso de ejemplo, de la factura a la decisión</h2>
+    <p class="lead">Estos resultados los generó el motor de FukuOps con un set de datos de ejemplo. Las empresas, los RUT y los montos son ficticios.</p>
+    <ol class="caso">
+      <li><span class="pn">1</span><b>La factura</b><span>Insumos Norte Ejemplo SpA emite la factura 7795 por $845.000. Llega al SII el 19 de noviembre.</span></li>
+      <li><span class="pn">2</span><b>Lo que detecta FukuOps</b><span>Tiene el mismo proveedor y el mismo total que la factura 7781, y la orden de compra OC-503 ya no tiene saldo.</span></li>
+      <li><span class="pn">3</span><b>La recomendación</b><span>Posible cobro doble: reclamar el contenido del documento en el SII antes de que venza el plazo, el 28 de noviembre.</span></li>
+    </ol>
+    <h3 class="ptitle">Extracto del informe en Excel <small>hoja «Pendientes», revisión al 20-11-2026</small></h3>
+    <div class="tscroll rep"><table>
+      <thead><tr><th>Estado</th><th>Plazo SII</th><th>Proveedor</th><th>Folio</th><th>Total</th><th>Hallazgo principal</th><th>Acción sugerida en el SII</th></tr></thead>
+      <tbody>
+<tr><td><span class="tag t-red">Bloqueo</span></td><td>⚫ Venció hace 2 días</td><td>Lubricantes Ejemplo SpA</td><td>4410</td><td>$1.785.000</td><td>No hay recepción registrada para lo facturado (ni guía recibida, HES, estado de pago o acta).</td><td>Fuera de plazo: gestionar nota de crédito con el proveedor</td></tr>
+<tr><td><span class="tag t-red">Bloqueo</span></td><td>🔴 Vence mañana 23:59</td><td>Transportes Demo Ltda.</td><td>55812</td><td>$2.380.000</td><td>Factura neta $2.000.000 supera el saldo de la OC OC-502 ($1.800.000) en $200.000.</td><td>RCD · Reclamar contenido del documento</td></tr>
+<tr><td><span class="tag t-red">Bloqueo</span></td><td>🟢 En 7 días</td><td>Ferretería Ejemplo SpA</td><td>10240</td><td>$590.000</td><td>«Repuestos menores (kit)»: precio unitario $25.000, la OC OC-506 dice $20.000.</td><td>RCD · Reclamar contenido del documento</td></tr>
+<tr><td><span class="tag t-red">Bloqueo</span></td><td>🟢 En 8 días</td><td>Insumos Norte Ejemplo SpA</td><td>7795</td><td>$845.000</td><td>Factura neta $710.084 supera el saldo de la OC OC-503 ($0) en $710.084.</td><td>RCD · Reclamar contenido del documento</td></tr>
+<tr><td><span class="tag t-gold">Advertencia</span></td><td>🟢 En 5 días</td><td>Servicios Eléctricos Ejemplo</td><td>3320</td><td>$3.570.000</td><td>La OC ($3.000.000) supera en más de 10% lo estimado en la solicitud ($2.500.000).</td><td>RFP · Reclamar falta parcial de mercaderías</td></tr>
+      </tbody>
+    </table></div>
+    <p class="fine">El informe completo trae además las hojas Resumen, Aceptadas, IVA del período y Alertas. <a href="/ejemplo/informe-fukuops-ejemplo.xlsx" class="dl">Descargar el informe de ejemplo completo (Excel)</a></p>
+  </div>
+</section>
 <section class="band dark" id="como">
   <div class="wrap">
     <div class="eyebrow">La oferta</div>
@@ -583,7 +630,7 @@ footer{padding-bottom:96px!important}
       <div class="step">
         <div class="num">PASO 2</div>
         <h3>Implementación</h3>
-        <p>Usted carga el registro de compras del SII y las planillas que exporta su ERP (Excel o CSV), tal como salen del sistema. En cada carga, FukuOps valida las facturas nuevas y le muestra solo las que requieren revisión.</p>
+        <p>Usted carga el registro de compras del SII y las planillas que exporta su ERP (Excel o CSV), tal como salen del sistema. En cada carga, el motor de reglas de FukuOps revisa todas las facturas en segundos y le muestra solo las que requieren su atención.</p>
       </div>
       <div class="step">
         <div class="num">PASO 3</div>
@@ -608,6 +655,7 @@ footer{padding-bottom:96px!important}
       <div class="check"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#C5A059"/><path d="M6 11.5l3.2 3L16 8" fill="none" stroke="#16222D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Planillas tal como salen de su sistema</b><span>No necesita reformatearlas: FukuOps reconoce los títulos del informe y recuerda las columnas de su empresa.</span></div></div>
       <div class="check"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#C5A059"/><path d="M6 11.5l3.2 3L16 8" fill="none" stroke="#16222D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Informe en Excel</b><span>Resultados exportables en un solo archivo para su contador o gerencia.</span></div></div>
     </div>
+    <div class="estado"><b>Estado actual del producto</b><span>Todas estas funciones están programadas en el motor de FukuOps (versión 0.21) y se verifican con 313 pruebas automáticas que usan datos de ejemplo. En el piloto las validamos con los archivos reales de su empresa: la primera carga de archivos y la revisión de resultados las hacemos junto a usted. El cruce con la cartola y la estimación del crédito por combustible se entregan para revisar con su contador.</span></div>
   </div>
 </section>
 
@@ -710,19 +758,6 @@ footer{padding-bottom:96px!important}
       <div class="plan"><div><h3>Programa piloto</h3><p class="vol">4 semanas sin costo con auditoría de facturas incluida. Sin contrato ni medio de pago. <a href="#piloto">Ver programa</a></p></div></div>
     </div>
 
-    <h3 class="ptitle">Asesoría y servicios <small>toque cada servicio para ver el detalle</small></h3>
-    <div class="ptable">
-      <details class="prow"><summary><div class="psum"><b>Auditoría de facturas</b><span>Revisión de los últimos 3 meses con informe de observaciones</span></div><div class="pv">$59.990 <small>pago único</small></div><span class="pchev" aria-hidden="true"></span></summary><dl class="dd"><dt>Incluye</dt><dd>Revisión del registro de compras del SII de los últimos 3 meses frente a sus órdenes de compra, guías y contabilidad. Detección de cobros duplicados, diferencias de montos, facturas sin respaldo, plazos vencidos e IVA crédito no utilizado.</dd><dt>Entregable</dt><dd>Informe en Excel con cada observación y una reunión de 30 minutos para revisar resultados.</dd><dt>Plazo</dt><dd>5 días hábiles desde la recepción de los archivos.</dd><dt>Necesitamos</dt><dd>Registro de compras del SII y, si existen, listados de órdenes de compra o guías.</dd><dt>Cómo se calcula</dt><dd>Cerca de 3 horas de trabajo (revisión, informe y reunión) × $19.990 la hora = $59.970.</dd></dl></details>
-      <details class="prow"><summary><div class="psum"><b>Hora de asesoría</b><span>Finanzas, IVA, costos o procesos. Presencial en Copiapó o en línea</span></div><div class="pv">$19.990 <small>por hora</small></div><span class="pchev" aria-hidden="true"></span></summary><dl class="dd"><dt>Incluye</dt><dd>Sesión de 60 minutos sobre el tema que usted elija: finanzas, IVA, costos, procesos o uso de Excel.</dd><dt>Entregable</dt><dd>Resumen por escrito con las recomendaciones acordadas.</dd><dt>Modalidad</dt><dd>Presencial en Copiapó o en línea.</dd><dt>Ideal para</dt><dd>Consultas puntuales o una segunda opinión antes de tomar una decisión.</dd><dt>Cómo se calcula</dt><dd>Es nuestro valor base: todos los demás servicios se calculan a partir de las horas estimadas × $19.990.</dd></dl></details>
-      <details class="prow"><summary><div class="psum"><b>Paquete de 5 horas</b><span>Para usar en un plazo de 3 meses</span></div><div class="pv">$84.990 <small>pago único</small></div><span class="pchev" aria-hidden="true"></span></summary><dl class="dd"><dt>Incluye</dt><dd>5 horas de asesoría para usar en sesiones de 60 minutos o en bloques, según lo necesite.</dd><dt>Vigencia</dt><dd>3 meses desde el pago.</dd><dt>Ahorro</dt><dd>Aproximadamente $15.000 frente a contratar 5 horas por separado.</dd><dt>Ideal para</dt><dd>Empresas que necesitan apoyo recurrente, pero no un acompañamiento mensual fijo.</dd><dt>Cómo se calcula</dt><dd>5 horas por separado suman $99.950. Por pagar el paquete por adelantado, tiene cerca de 15&nbsp;% de descuento.</dd></dl></details>
-      <details class="prow"><summary><div class="psum"><b>Acompañamiento mensual</b><span>Reunión mensual, revisión de compras e IVA antes del F29 y flujo de caja</span></div><div class="pv"><small>desde</small> $49.990 <small>/mes</small></div><span class="pchev" aria-hidden="true"></span></summary><dl class="dd"><dt>Incluye</dt><dd>Reunión mensual de 60 minutos, revisión de compras e IVA antes de la declaración del F29, actualización del flujo de caja y soporte por WhatsApp.</dd><dt>Entregable</dt><dd>Resumen mensual con alertas y tareas prioritarias.</dd><dt>Condiciones</dt><dd>Sin permanencia mínima. El valor final depende del tamaño de la empresa.</dd><dt>Ideal para</dt><dd>Pymes sin área de finanzas que quieren un apoyo constante.</dd><dt>Cómo se calcula</dt><dd>Cerca de 2,5 horas al mes (1 hora de reunión y 1,5 horas de revisión de compras, IVA y caja) × $19.990.</dd></dl></details>
-      <details class="prow"><summary><div class="psum"><b>Flujo de caja proyectado</b><span>Planilla a 30, 60 y 90 días adaptada a su empresa, con reunión de entrega</span></div><div class="pv"><small>desde</small> $69.990</div><span class="pchev" aria-hidden="true"></span></summary><dl class="dd"><dt>Incluye</dt><dd>Planilla en Excel con ingresos, pagos, créditos e impuestos proyectados a 30, 60 y 90 días, adaptada a su empresa.</dd><dt>Entregable</dt><dd>Planilla lista para usar y reunión de entrega con capacitación para actualizarla.</dd><dt>Plazo</dt><dd>5 a 7 días hábiles desde la recepción de la información.</dd><dt>Ideal para</dt><dd>Empresas que necesitan anticipar faltas de caja o preparar una solicitud de crédito.</dd><dt>Cómo se calcula</dt><dd>Cerca de 3,5 horas (armar la planilla, cargar sus datos y la reunión de entrega) × $19.990.</dd></dl></details>
-      <details class="prow"><summary><div class="psum"><b>Formalización de empresa</b><span>Acompañamiento en constitución, inicio de actividades y facturación electrónica. No incluye gastos notariales ni de terceros</span></div><div class="pv"><small>desde</small> $49.990</div><span class="pchev" aria-hidden="true"></span></summary><dl class="dd"><dt>Incluye</dt><dd>Orientación para constituir la empresa, inicio de actividades en el SII, habilitación de la facturación electrónica y lista de obligaciones del primer año.</dd><dt>Entregable</dt><dd>Empresa con inicio de actividades y facturación electrónica habilitada, y calendario de obligaciones.</dd><dt>No incluye</dt><dd>Gastos notariales, patente municipal ni honorarios de terceros.</dd><dt>Ideal para</dt><dd>Emprendedores que inician su empresa o personas que pasan a operar como empresa.</dd><dt>Cómo se calcula</dt><dd>Cerca de 2,5 horas de acompañamiento en los trámites × $19.990.</dd></dl></details>
-      <details class="prow"><summary><div class="psum"><b>Diagnóstico de ERP</b><span>Revisión del uso de su sistema y de su cuadratura con el SII, con informe de mejoras</span></div><div class="pv"><small>desde</small> $69.990</div><span class="pchev" aria-hidden="true"></span></summary><dl class="dd"><dt>Incluye</dt><dd>Revisión de cómo usa hoy su sistema y cuadratura de un mes de su ERP frente al registro de compras y ventas del SII.</dd><dt>Entregable</dt><dd>Informe con diferencias encontradas y mejoras priorizadas, y reunión de revisión.</dd><dt>Plazo</dt><dd>5 a 10 días hábiles según el tamaño de la empresa.</dd><dt>Ideal para</dt><dd>Empresas con diferencias entre su sistema y el SII o con funciones del ERP sin aprovechar.</dd><dt>Cómo se calcula</dt><dd>Cerca de 3,5 horas (revisión, cuadratura de un mes e informe) × $19.990.</dd></dl></details>
-      <details class="prow"><summary><div class="psum"><b>Apoyo en cambio de ERP</b><span>Preparación, depuración y cuadratura de datos antes y después de la migración</span></div><div class="pv">Cotización</div><span class="pchev" aria-hidden="true"></span></summary><dl class="dd"><dt>Incluye</dt><dd>Levantamiento de la información a migrar, plantillas de carga, depuración de datos y cuadratura de saldos antes y después del cambio.</dd><dt>No incluye</dt><dd>Licencias ni implementación del nuevo ERP, que corresponden a su proveedor.</dd><dt>Cómo se calcula</dt><dd>Horas estimadas según la cantidad de datos y sistemas involucrados × $19.990, informadas por escrito antes de comenzar.</dd><dt>Ideal para</dt><dd>Empresas que cambiarán de sistema y quieren evitar errores en la migración.</dd></dl></details>
-      <details class="prow"><summary><div class="psum"><b>Diseño de página web</b><span>Página para su negocio, adaptada a celular y lista para recibir clientes por WhatsApp</span></div><div class="pv"><small>desde</small> $249.990</div><span class="pchev" aria-hidden="true"></span></summary><dl class="dd"><dt>Opciones</dt><dd>Página de una hoja, ideal para partir: desde $249.990. Sitio con varias secciones (servicios, precios, preguntas, contacto): desde $499.990. Mantención opcional con hasta 3 cambios pequeños al mes: $14.990 al mes.</dd><dt>Incluye</dt><dd>Diseño a medida con su logo y colores, versión para celular y computador, botón de WhatsApp, mapa de ubicación, publicación con su dominio y 2 rondas de cambios.</dd><dt>Cómo se calcula</dt><dd>Cerca de 12,5 horas de trabajo para una página de una hoja y 25 horas para un sitio con secciones, × $19.990.</dd><dt>Plazo</dt><dd>Cerca de 10 días hábiles desde que recibimos su logo, fotos y textos.</dd><dt>No incluye</dt><dd>El dominio (lo paga usted, a su nombre), fotografía profesional, tienda en línea ni publicidad pagada.</dd><dt>Ejemplo</dt><dd>Esta misma página, fukuops.cl, la diseñamos nosotros.</dd></dl></details>
-    </div>
-    <p class="fine">Valores referenciales más IVA. Los servicios con valor «desde» se cotizan según el tamaño de la empresa y el alcance acordado, que se informa por escrito antes de comenzar.</p>
     <div class="refnote"><b>Precios referenciales.</b> Los valores publicados son una referencia. El precio final puede variar según la realidad de cada empresa o consultante: volumen de documentos, número de razones sociales o sucursales, sistemas utilizados, complejidad del caso y modalidad de atención. Antes de iniciar cualquier servicio, entregamos una propuesta por escrito con el alcance y el valor acordado.</div>
   </div>
 </section>
@@ -804,7 +839,7 @@ footer{padding-bottom:96px!important}
 
 <section class="band sand" id="asesoria">
   <div class="wrap">
-    <div class="eyebrow">Asesoría y control continuo</div>
+    <div class="eyebrow">Servicios complementarios</div>
     <h2>Diagnosticamos el problema y lo mantenemos bajo control</h2>
     <p class="lead">Cada asesoría comienza con un diagnóstico de su empresa. Resolvemos el problema puntual y, cuando corresponde a facturas, plazos o pagos, FukuOps lo mantiene bajo control de forma continua. Trabajamos en conjunto con su contador, no en su reemplazo.</p>
     <ol class="path">
@@ -821,6 +856,19 @@ footer{padding-bottom:96px!important}
       <div class="sv"><div class="svi">05</div><h3>Formalización de empresas</h3><p>Apoyo en la constitución de la empresa, inicio de actividades en el SII, habilitación de facturación electrónica y primeras obligaciones tributarias.</p><p class="flink">Luego, FukuOps controla los plazos desde su primera factura recibida.</p></div>
       <div class="sv"><div class="svi">06</div><h3>Procesos, Excel y reportes</h3><p>Planillas y reportes automatizados, control interno y la información de gestión que la gerencia requiere cada mes.</p><p class="flink">Luego, FukuOps genera el informe mensual de facturas en Excel.</p></div>
     </div>
+    <h3 class="ptitle">Valores de los servicios <small>toque cada servicio para ver el detalle</small></h3>
+    <div class="ptable">
+      <details class="prow"><summary><div class="psum"><b>Auditoría de facturas</b><span>Revisión de los últimos 3 meses con informe de observaciones</span></div><div class="pv">$59.990 <small>pago único</small></div><span class="pchev" aria-hidden="true"></span></summary><dl class="dd"><dt>Incluye</dt><dd>Revisión del registro de compras del SII de los últimos 3 meses frente a sus órdenes de compra, guías y contabilidad. Detección de cobros duplicados, diferencias de montos, facturas sin respaldo, plazos vencidos e IVA crédito no utilizado.</dd><dt>Entregable</dt><dd>Informe en Excel con cada observación y una reunión de 30 minutos para revisar resultados.</dd><dt>Plazo</dt><dd>5 días hábiles desde la recepción de los archivos.</dd><dt>Necesitamos</dt><dd>Registro de compras del SII y, si existen, listados de órdenes de compra o guías.</dd><dt>Cómo se calcula</dt><dd>Cerca de 3 horas de trabajo (revisión, informe y reunión) × $19.990 la hora = $59.970.</dd></dl></details>
+      <details class="prow"><summary><div class="psum"><b>Hora de asesoría</b><span>Finanzas, IVA, costos o procesos. Presencial en Copiapó o en línea</span></div><div class="pv">$19.990 <small>por hora</small></div><span class="pchev" aria-hidden="true"></span></summary><dl class="dd"><dt>Incluye</dt><dd>Sesión de 60 minutos sobre el tema que usted elija: finanzas, IVA, costos, procesos o uso de Excel.</dd><dt>Entregable</dt><dd>Resumen por escrito con las recomendaciones acordadas.</dd><dt>Modalidad</dt><dd>Presencial en Copiapó o en línea.</dd><dt>Ideal para</dt><dd>Consultas puntuales o una segunda opinión antes de tomar una decisión.</dd><dt>Cómo se calcula</dt><dd>Es nuestro valor base: todos los demás servicios se calculan a partir de las horas estimadas × $19.990.</dd></dl></details>
+      <details class="prow"><summary><div class="psum"><b>Paquete de 5 horas</b><span>Para usar en un plazo de 3 meses</span></div><div class="pv">$84.990 <small>pago único</small></div><span class="pchev" aria-hidden="true"></span></summary><dl class="dd"><dt>Incluye</dt><dd>5 horas de asesoría para usar en sesiones de 60 minutos o en bloques, según lo necesite.</dd><dt>Vigencia</dt><dd>3 meses desde el pago.</dd><dt>Ahorro</dt><dd>Aproximadamente $15.000 frente a contratar 5 horas por separado.</dd><dt>Ideal para</dt><dd>Empresas que necesitan apoyo recurrente, pero no un acompañamiento mensual fijo.</dd><dt>Cómo se calcula</dt><dd>5 horas por separado suman $99.950. Por pagar el paquete por adelantado, tiene cerca de 15&nbsp;% de descuento.</dd></dl></details>
+      <details class="prow"><summary><div class="psum"><b>Acompañamiento mensual</b><span>Reunión mensual, revisión de compras e IVA antes del F29 y flujo de caja</span></div><div class="pv"><small>desde</small> $49.990 <small>/mes</small></div><span class="pchev" aria-hidden="true"></span></summary><dl class="dd"><dt>Incluye</dt><dd>Reunión mensual de 60 minutos, revisión de compras e IVA antes de la declaración del F29, actualización del flujo de caja y soporte por WhatsApp.</dd><dt>Entregable</dt><dd>Resumen mensual con alertas y tareas prioritarias.</dd><dt>Condiciones</dt><dd>Sin permanencia mínima. El valor final depende del tamaño de la empresa.</dd><dt>Ideal para</dt><dd>Pymes sin área de finanzas que quieren un apoyo constante.</dd><dt>Cómo se calcula</dt><dd>Cerca de 2,5 horas al mes (1 hora de reunión y 1,5 horas de revisión de compras, IVA y caja) × $19.990.</dd></dl></details>
+      <details class="prow"><summary><div class="psum"><b>Flujo de caja proyectado</b><span>Planilla a 30, 60 y 90 días adaptada a su empresa, con reunión de entrega</span></div><div class="pv"><small>desde</small> $69.990</div><span class="pchev" aria-hidden="true"></span></summary><dl class="dd"><dt>Incluye</dt><dd>Planilla en Excel con ingresos, pagos, créditos e impuestos proyectados a 30, 60 y 90 días, adaptada a su empresa.</dd><dt>Entregable</dt><dd>Planilla lista para usar y reunión de entrega con capacitación para actualizarla.</dd><dt>Plazo</dt><dd>5 a 7 días hábiles desde la recepción de la información.</dd><dt>Ideal para</dt><dd>Empresas que necesitan anticipar faltas de caja o preparar una solicitud de crédito.</dd><dt>Cómo se calcula</dt><dd>Cerca de 3,5 horas (armar la planilla, cargar sus datos y la reunión de entrega) × $19.990.</dd></dl></details>
+      <details class="prow"><summary><div class="psum"><b>Formalización de empresa</b><span>Acompañamiento en constitución, inicio de actividades y facturación electrónica. No incluye gastos notariales ni de terceros</span></div><div class="pv"><small>desde</small> $49.990</div><span class="pchev" aria-hidden="true"></span></summary><dl class="dd"><dt>Incluye</dt><dd>Orientación para constituir la empresa, inicio de actividades en el SII, habilitación de la facturación electrónica y lista de obligaciones del primer año.</dd><dt>Entregable</dt><dd>Empresa con inicio de actividades y facturación electrónica habilitada, y calendario de obligaciones.</dd><dt>No incluye</dt><dd>Gastos notariales, patente municipal ni honorarios de terceros.</dd><dt>Ideal para</dt><dd>Emprendedores que inician su empresa o personas que pasan a operar como empresa.</dd><dt>Cómo se calcula</dt><dd>Cerca de 2,5 horas de acompañamiento en los trámites × $19.990.</dd></dl></details>
+      <details class="prow"><summary><div class="psum"><b>Diagnóstico de ERP</b><span>Revisión del uso de su sistema y de su cuadratura con el SII, con informe de mejoras</span></div><div class="pv"><small>desde</small> $69.990</div><span class="pchev" aria-hidden="true"></span></summary><dl class="dd"><dt>Incluye</dt><dd>Revisión de cómo usa hoy su sistema y cuadratura de un mes de su ERP frente al registro de compras y ventas del SII.</dd><dt>Entregable</dt><dd>Informe con diferencias encontradas y mejoras priorizadas, y reunión de revisión.</dd><dt>Plazo</dt><dd>5 a 10 días hábiles según el tamaño de la empresa.</dd><dt>Ideal para</dt><dd>Empresas con diferencias entre su sistema y el SII o con funciones del ERP sin aprovechar.</dd><dt>Cómo se calcula</dt><dd>Cerca de 3,5 horas (revisión, cuadratura de un mes e informe) × $19.990.</dd></dl></details>
+      <details class="prow"><summary><div class="psum"><b>Apoyo en cambio de ERP</b><span>Preparación, depuración y cuadratura de datos antes y después de la migración</span></div><div class="pv">Cotización</div><span class="pchev" aria-hidden="true"></span></summary><dl class="dd"><dt>Incluye</dt><dd>Levantamiento de la información a migrar, plantillas de carga, depuración de datos y cuadratura de saldos antes y después del cambio.</dd><dt>No incluye</dt><dd>Licencias ni implementación del nuevo ERP, que corresponden a su proveedor.</dd><dt>Cómo se calcula</dt><dd>Horas estimadas según la cantidad de datos y sistemas involucrados × $19.990, informadas por escrito antes de comenzar.</dd><dt>Ideal para</dt><dd>Empresas que cambiarán de sistema y quieren evitar errores en la migración.</dd></dl></details>
+      <details class="prow"><summary><div class="psum"><b>Diseño de página web</b><span>Página para su negocio, adaptada a celular y lista para recibir clientes por WhatsApp</span></div><div class="pv"><small>desde</small> $249.990</div><span class="pchev" aria-hidden="true"></span></summary><dl class="dd"><dt>Opciones</dt><dd>Página de una hoja, ideal para partir: desde $249.990. Sitio con varias secciones (servicios, precios, preguntas, contacto): desde $499.990. Mantención opcional con hasta 3 cambios pequeños al mes: $14.990 al mes.</dd><dt>Incluye</dt><dd>Diseño a medida con su logo y colores, versión para celular y computador, botón de WhatsApp, mapa de ubicación, publicación con su dominio y 2 rondas de cambios.</dd><dt>Cómo se calcula</dt><dd>Cerca de 12,5 horas de trabajo para una página de una hoja y 25 horas para un sitio con secciones, × $19.990.</dd><dt>Plazo</dt><dd>Cerca de 10 días hábiles desde que recibimos su logo, fotos y textos.</dd><dt>No incluye</dt><dd>El dominio (lo paga usted, a su nombre), fotografía profesional, tienda en línea ni publicidad pagada.</dd><dt>Ejemplo</dt><dd>Esta misma página, fukuops.cl, la diseñamos nosotros.</dd></dl></details>
+    </div>
+    <p class="fine">Valores referenciales más IVA. Los servicios con valor «desde» se cotizan según el tamaño de la empresa y el alcance acordado, que se informa por escrito antes de comenzar.</p>
     <div class="webbox"><div><b>¿Necesita una página web para su negocio?</b><span>También diseñamos páginas web para pymes, adaptadas a celular y con contacto directo por WhatsApp. Esta misma página es un ejemplo de nuestro trabajo.</span></div><a class="btn ghost2" href="#postular" data-interes="Página web">Cotizar mi página</a></div>
     <div class="ctas"><a class="btn" href="#postular" data-interes="Asesoría">Solicitar diagnóstico de asesoría</a></div>
   </div>
@@ -934,22 +982,28 @@ footer{padding-bottom:96px!important}
         <label><input type="radio" name="Interés" value="Consulta o sugerencia"> Otra consulta o sugerencia</label>
       </fieldset>
       <p class="fhint" id="fhint"></p>
-      <p class="fhint" style="margin-top:-4px">¿Necesita más de un servicio? Elija el principal y menciónenos el resto en su mensaje.</p>
+      <p class="fhint" style="margin-top:-4px">Solo pedimos lo básico. Lo demás lo conversamos en una reunión de 20 minutos.</p>
 
       <div class="fsec">Datos de contacto</div>
-      <div class="frow">
-        <label>Nombre y apellido *<input name="Nombre" required autocomplete="name"></label>
-        <label>Cargo<input name="Cargo" placeholder="Dueño, gerente, contador, etc." autocomplete="organization-title"></label>
-      </div>
+      <label>Nombre y apellido *<input name="Nombre" required autocomplete="name"></label>
       <div class="frow">
         <label>Correo *<input name="email" type="email" required autocomplete="email"></label>
         <label><span class="nw">WhatsApp <span class="reqmark">*</span></span><input name="WhatsApp" type="tel" required id="fwa" placeholder="+56 9 ..." autocomplete="tel"></label>
       </div>
 
       <div data-for="empresa">
-      <div class="fsec">Datos de la empresa</div>
       <div class="frow">
         <label>Empresa *<input name="Empresa" data-req autocomplete="organization"></label>
+        <label>Facturas recibidas al mes
+          <select name="Facturas al mes"><option value="">Seleccione una opción</option><option>Hasta 50</option><option>51 a 150</option><option>151 a 400</option><option>Más de 400</option><option>No sé</option></select>
+        </label>
+      </div>
+      </div>
+
+      <details class="fmore"><summary>Agregar más detalles <small>(opcional: nos ayuda a preparar la reunión)</small></summary>
+      <div data-for="empresa">
+      <div class="frow">
+        <label>Cargo<input name="Cargo" placeholder="Dueño, gerente, contador, etc." autocomplete="organization-title"></label>
         <label>Ciudad<input name="Ciudad" placeholder="Copiapó"></label>
       </div>
       <div class="frow">
@@ -961,11 +1015,7 @@ footer{padding-bottom:96px!important}
       </div>
 
       <div data-for="piloto">
-        <div class="fsec">Para el piloto</div>
         <div class="frow">
-          <label>Facturas recibidas al mes *
-            <select name="Facturas al mes" data-req><option value="">Seleccione una opción</option><option>Hasta 50</option><option>51 a 150</option><option>151 a 400</option><option>Más de 400</option><option>No sé</option></select>
-          </label>
           <label>Sistema contable
             <select name="Sistema contable"><option value="">Seleccione una opción</option><option>Excel o planillas</option><option>Nubox</option><option>Defontana</option><option>Softland</option><option>Otro ERP</option><option>Lo lleva un contador externo</option></select>
           </label>
@@ -1000,7 +1050,7 @@ footer{padding-bottom:96px!important}
             <select name="Modalidad"><option value="">Seleccione una opción</option><option>Presencial en Copiapó</option><option>En línea</option><option>Indistinto</option></select>
           </label>
         </div>
-        <label>Describa su necesidad *<textarea name="Necesidad de asesoría" rows="3" data-req placeholder="Ej.: proyectar la caja del próximo trimestre, ordenar los pagos a proveedores, etc."></textarea></label>
+        <label>Describa su necesidad<textarea name="Necesidad de asesoría" rows="3" placeholder="Ej.: proyectar la caja del próximo trimestre, ordenar los pagos a proveedores, etc."></textarea></label>
       </div>
 
       <div data-for="erp">
@@ -1029,7 +1079,7 @@ footer{padding-bottom:96px!important}
         <div id="migbox" class="migbox" hidden>
           <div class="fsec" style="border:0;padding:0">Cambio de ERP</div>
           <div class="frow">
-            <label>Sistema de origen *<input name="ERP de origen" data-mreq placeholder="Ej.: Excel, Softland…"></label>
+            <label>Sistema de origen<input name="ERP de origen" placeholder="Ej.: Excel, Softland…"></label>
             <label>Sistema de destino<input name="ERP de destino" placeholder="Ej.: Defontana, o por definir"></label>
           </div>
           <fieldset class="areas" data-group="migdata"><legend>Información a migrar</legend>
@@ -1057,21 +1107,23 @@ footer{padding-bottom:96px!important}
             <select name="Sucursales o empresas"><option value="">Seleccione una opción</option><option>No, una sola</option><option>Sí, varias sucursales</option><option>Sí, varias empresas</option></select>
           </label>
         </div>
-        <label>Describa su situación *<textarea name="Caso ERP" rows="3" data-req placeholder="Ej.: las ventas se registran en un sistema y la contabilidad en otro, y al cierre de mes los saldos no cuadran."></textarea></label>
+        <label>Describa su situación<textarea name="Caso ERP" rows="3" placeholder="Ej.: las ventas se registran en un sistema y la contabilidad en otro, y al cierre de mes los saldos no cuadran."></textarea></label>
       </div>
 
       <div data-for="web" hidden>
         <div class="fsec">Para su página web</div>
         <div class="frow">
-          <label>Tipo de página *
-            <select name="Tipo de página" data-req><option value="">Seleccione una opción</option><option>Página de una hoja</option><option>Sitio con varias secciones</option><option>Aún no lo sé</option></select>
+          <label>Tipo de página
+            <select name="Tipo de página"><option value="">Seleccione una opción</option><option>Página de una hoja</option><option>Sitio con varias secciones</option><option>Aún no lo sé</option></select>
           </label>
           <label>¿Tiene dominio propio?
             <select name="Dominio"><option value="">Seleccione una opción</option><option>Sí</option><option>No</option><option>No sé qué es</option></select>
           </label>
         </div>
-        <label>Cuéntenos de su negocio y qué quiere lograr con la página *<textarea name="Proyecto web" rows="3" data-req placeholder="Ej.: centro de kinesiología; quiero mostrar los servicios y que los pacientes agenden por WhatsApp."></textarea></label>
+        <label>Cuéntenos de su negocio y qué quiere lograr con la página<textarea name="Proyecto web" rows="3" placeholder="Ej.: centro de kinesiología; quiero mostrar los servicios y que los pacientes agenden por WhatsApp."></textarea></label>
       </div>
+
+      </details>
 
       <div data-for="contacto">
         <div class="fsec">Su mensaje</div>
